@@ -1,64 +1,85 @@
 
-import React from "react";
+const categories = [
+  "Earrings",
+  "Necklaces",
+  "Bracelets",
+  "Rings"
+];
+
+const products = [
+  { name: "Elegant Gold Earrings", price: "₹499", tag: "BESTSELLER" },
+  { name: "Classic Pendant", price: "₹699", tag: "NEW ARRIVAL" },
+  { name: "Everyday Bracelet", price: "₹599", tag: "TRENDING" },
+  { name: "Premium Ring", price: "₹399", tag: "POPULAR" }
+];
 
 export default function Home() {
   return (
-    <main style={{
-      background: "#F8F3EB",
-      color: "#3C3028",
-      minHeight: "100vh",
-      fontFamily: "Georgia, serif"
-    }}>
-      <div style={{
-        background: "#3C3028",
-        color: "#fff",
-        textAlign: "center",
-        padding: "12px"
-      }}>
-        EVERYDAY SPARKLE | A LITTLE LUXURY EVERY DAY
+    <main>
+      <div className="announcement">
+        FREE SHIPPING ON SELECTED ORDERS
       </div>
 
-      <header style={{
-        padding: "28px 7%",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        borderBottom: "1px solid #DED3C3"
-      }}>
-        <h1 style={{letterSpacing: "5px"}}>ZV PRODUCTS</h1>
-        <nav>HOME　 SHOP　 ABOUT　 CONTACT</nav>
+      <header className="navbar">
+        <h2>ZV PRODUCTS</h2>
+        <nav>
+          <a href="/">HOME</a>
+          <a href="#collections">COLLECTIONS</a>
+          <a href="#products">SHOP</a>
+          <a href="#footer">CONTACT</a>
+        </nav>
+        <a href="#products">BAG (0)</a>
       </header>
 
-      <section style={{
-        textAlign: "center",
-        padding: "100px 20px"
-      }}>
-        <p>DISCOVER YOUR EVERYDAY ELEGANCE</p>
-        <h1 style={{
-          fontSize: "clamp(38px, 7vw, 76px)",
-          fontWeight: "normal"
-        }}>
-          Everyday Sparkle
-        </h1>
-        <p>Jewellery that makes every moment special.</p>
-        <button style={{
-          background: "#3C3028",
-          color: "white",
-          border: "none",
-          padding: "16px 35px",
-          marginTop: "25px",
-          cursor: "pointer"
-        }}>
-          EXPLORE COLLECTION
-        </button>
+      <section className="hero">
+        <p>THE ART OF EVERYDAY ELEGANCE</p>
+        <h1>Everyday Sparkle</h1>
+        <h3>Jewellery that tells your story.</h3>
+        <a className="shop-button" href="#products">
+          SHOP COLLECTION
+        </a>
       </section>
 
-      <footer style={{
-        textAlign: "center",
-        padding: "30px",
-        borderTop: "1px solid #DED3C3"
-      }}>
-        © 2026 ZV PRODUCTS. ALL RIGHTS RESERVED.
+      <section id="collections" className="section">
+        <p className="eyebrow">EXPLORE OUR WORLD</p>
+        <h2>Shop By Category</h2>
+        <div className="category-grid">
+          {categories.map((item) => (
+            <a href="#products" className="category-card" key={item}>
+              {item}
+              <span>EXPLORE →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section id="products" className="section products">
+        <p className="eyebrow">CURATED FOR YOU</p>
+        <h2>Our Featured Collection</h2>
+        <div className="product-grid">
+          {products.map((product) => (
+            <div className="product-card" key={product.name}>
+              <div className="product-placeholder">
+                <span>{product.tag}</span>
+                <div>✧</div>
+              </div>
+              <h3>{product.name}</h3>
+              <p>{product.price}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="story">
+        <p>THE ZV PRODUCTS EXPERIENCE</p>
+        <h2>Make Every Day Shine.</h2>
+        <p>Discover jewellery made for your special everyday moments.</p>
+      </section>
+
+      <footer id="footer">
+        <h2>ZV PRODUCTS</h2>
+        <p>Everyday Sparkle. Everyday Elegance.</p>
+        <p>© 2026 ZV PRODUCTS</p>
       </footer>
     </main>
   );
